@@ -1,14 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Сложно сосредоточиться</title>
-    <script src="./scripts/script.js"></script>
+    <!-- Шрифты и таблицы стилей -->
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+    <link rel="stylesheet" href="./styles/globals.css" />
+    <link rel="stylesheet" href="./styles/variables.css" />
+    <link rel="stylesheet" href="./styles/style.css" />
+    <link rel="stylesheet" href="./styles/dark.css" />
+    <link rel="stylesheet" href="./styles/light.css" />
+    <script src="./scripts/script.js" defer></script>
   </head>
   <body class="page">
+    <!-- ШАПКА -->
     <header class="header decorated-zone">
+      <span class="header__rec" aria-hidden="true">rec</span>
       <nav class="header__theme-menu">
         <ul class="header__theme-menu-list">
           <li class="header__theme-menu-item">
@@ -35,6 +44,129 @@
           </li>
         </ul>
       </nav>
+      <h1 class="header__title">no focus</h1>
+      <p class="header__description">
+        Что делать, когда не можешь делать ничего<br />
+        Или почему нам так сложно сконцентрироваться, особенно когда очень надо
+      </p>
     </header>
+
+    <!-- ОСНОВНОЙ КОНТЕНТ -->
+    <main class="main">
+      <!-- Секция 1: Почему сложно сосредоточиться -->
+      <section class="section section-why">
+        <h2 class="section__title">Почему сосредоточиться так сложно</h2>
+        <div class="section__content">
+          <article class="card">
+            <h3 class="card__title">Многозадачность</h3>
+            <p class="card__text">
+              Особенно сложно сосредоточиться, когда задач много и все они
+              кажутся важными. Где же выход? Выход в том, чтобы научиться
+              расставлять приоритеты и выполнять задачи последовательно, а не
+              все сразу.
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Дофамин</h3>
+            <p class="card__text">
+              Скроллинг соцсетей, бесконечные короткие видео и уведомления дают
+              нашему мозгу дешёвый и быстрый дофамин. После этого длинные и
+              сложные задачи кажутся невероятно скучными и тяжёлыми.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Секция 2: Что снижает концентрацию -->
+      <section class="section section-factors">
+        <h2 class="section__title">Что снижает концентрацию внимания?</h2>
+        <div class="section__content">
+          <article class="card">
+            <h3 class="card__title">Многозадачность</h3>
+            <p class="card__text">
+              Концентрация — это ресурс, и если тратить его на несколько дел
+              одновременно, ни одно не будет сделано качественно. Мозг тратит
+              много энергии на переключение контекста.
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Еда</h3>
+            <p class="card__text">
+              Быстрые углеводы и тяжёлая пища забирают ресурсы организма на
+              переваривание. Вместо концентрации нас клонит в сон, а мозг
+              испытывает дефицит быстрой энергии.
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Гаджеты</h3>
+            <p class="card__text">
+              Постоянные пуши и вибрации телефона разрушают «состояние потока».
+              Даже если вы просто взглянули на экран, мозгу требуется до 20
+              минут, чтобы полностью вернуться к прежней задаче.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Секция 3: Как концентрироваться лучше -->
+      <section class="section section-how">
+        <h2 class="section__title">
+          Как концентрироваться лучше, если с этим проблемы
+        </h2>
+        <div class="section__content">
+          <h3 class="card__title card__title_accent">
+            Простые советы для сложного мира
+          </h3>
+          <article class="card">
+            <h4 class="card__subtitle">Метод Помодоро</h4>
+            <p class="card__text">
+              Работайте короткими спринтами по 25 минут, делая 5-минутный
+              перерыв. Это помогает мозгу не бояться объема работы и сохранять
+              фокус.
+            </p>
+          </article>
+          <article class="card">
+            <h4 class="card__subtitle">Информационная гигиена</h4>
+            <p class="card__text">
+              Отключите все уведомления во время глубокой работы и уберите
+              смартфон из поля зрения в другую комнату.
+            </p>
+          </article>
+          <article class="card">
+            <h4 class="card__subtitle">Сон и прогулки</h4>
+            <p class="card__text">
+              Физическое восстановление важнее любых техник тайм-менеджмента.
+              Без 8 часов сна мозг просто физиологически не способен удерживать
+              фокус.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Секция 4: Картинки (Галерея) -->
+      <section class="section section-gallery">
+        <h2 class="section__title">А можно в картинках?</h2>
+        <div class="gallery">
+          <img class="gallery__image" src="./images/sunset.png" alt="Закат" />
+          <img
+            class="gallery__image"
+            src="./images/ice-cream.png"
+            alt="Мороженое"
+          />
+          <img
+            class="gallery__image"
+            src="./images/tape.png"
+            alt="Аудиокассета"
+          />
+          <img class="gallery__image" src="./images/books.png" alt="Книги" />
+          <img class="gallery__image" src="./images/street.png" alt="Улица" />
+        </div>
+      </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+    <footer class="footer decorated-zone">
+      <h2 class="footer__title">no focus</h2>
+    </footer>
   </body>
 </html>

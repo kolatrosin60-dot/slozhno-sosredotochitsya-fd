@@ -1,5 +1,330 @@
-/* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
-
+/* Базовые стили страницы */
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: var(--main-font);
+  min-inline-size: 320px;
+  max-inline-size: 1024px;
+  margin: 0 auto;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Декоративные уголки (Рамка) */
+.decorated-zone {
+  position: relative;
+  min-block-size: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.decorated-zone::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 25px;
+  height: 25px;
+  border-top: 1px solid var(--accent-color);
+  border-right: 1px solid var(--accent-color);
+}
+
+.decorated-zone::after {
+  content: '';
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 25px;
+  height: 25px;
+  border-bottom: 1px solid var(--accent-color);
+  border-left: 1px solid var(--accent-color);
+}
+
+/* =================== ШАПКА =================== */
+.header {
+  display: grid;
+  grid-template-rows: 1fr min-content 1fr;
+  align-items: center;
+}
+
+.header__rec {
+  position: absolute;
+  top: 20px;
+  right: 48px;
+  font-size: 18px;
+  line-height: 25px;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header__rec::after {
+  content: '';
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 4px 2px var(--accent-color);
+}
+
+.header__theme-menu {
+  justify-self: end;
+  align-self: center;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.header__theme-menu-button {
+  background: transparent;
+  border: none;
+  color: var(--text-color);
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 18px;
+  text-transform: lowercase;
+  cursor: pointer;
+  padding: 2px 12px;
+}
+
+.header__theme-menu-button:hover {
+  outline: 1px solid var(--accent-color);
+}
+
+.header__theme-menu-button_active {
+  outline: 1px solid var(--accent-color);
+  pointer-events: none;
+}
+
+.header__title {
+  font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  line-height: 82%;
+  color: var(--title-color);
+  text-shadow: 4px 4px 0 var(--title-decor);
+  margin: 0;
+}
+
+.header__description {
+  justify-self: end;
+  max-width: 491px;
+  font-size: 18px;
+  line-height: 23.4px;
+  font-weight: 700;
+  background-color: var(--accent-color);
+  color: var(--card-title-color);
+  padding: 2px;
+  margin: 0;
+}
+
+/* =================== КОНТЕНТ =================== */
+.main {
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 20px;
+}
+
+.section__title {
+  font-size: 18px;
+  line-height: 23.4px;
+  color: var(--accent-color);
+  margin: 0;
+}
+
+.section__content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card__title {
+  font-size: 18px;
+  line-height: 23.4px;
+  color: var(--card-title-color);
+  background-color: var(--card-title-bg);
+  padding: 2px;
+  margin: 0;
+  width: fit-content;
+}
+
+.card__subtitle {
+  font-size: 18px;
+  line-height: 23.4px;
+  font-weight: 400;
+  margin: 0;
+  background-color: var(--card-title-bg);
+  color: var(--card-title-color);
+  padding: 2px;
+  width: fit-content;
+}
+
+.card__text {
+  font-size: 18px;
+  line-height: 23.4px;
+  margin: 0;
+}
+
+/* Секция "Что снижает" на 3 колонки на десктопе */
+.section-factors .section__content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.section-factors {
+  grid-template-columns: 1fr;
+}
+
+.section-factors .section__title {
+  max-width: 315px;
+}
+
+/* =================== ГАЛЕРЕЯ =================== */
+.section-gallery {
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.gallery {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    'sunset sunset ice'
+    'tape books ice'
+    'tape street street';
+}
+
+.gallery__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery__image:nth-child(1) { grid-area: sunset; }
+.gallery__image:nth-child(2) { grid-area: ice; }
+.gallery__image:nth-child(3) { grid-area: tape; }
+.gallery__image:nth-child(4) { grid-area: books; }
+.gallery__image:nth-child(5) { grid-area: street; }
+
+/* =================== ПОДВАЛ =================== */
+.footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer__title {
+  font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  line-height: 82%;
+  color: var(--title-color);
+  text-shadow: 2px 2px 0 var(--title-decor);
+  margin: 0;
+}
+
+/* =================== АДАПТИВНОСТЬ =================== */
+
+/* Планшет (768px) */
+@media (max-width: 768px) {
+  .decorated-zone {
+    padding: 20px;
+  }
+  
+  .header__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+  }
+
+  .header__description {
+    max-width: 364px;
+  }
+
+  .main {
+    gap: 60px;
+  }
+
+  .section {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .section-factors .section__content {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Мобильные экраны (375px) */
+@media (max-width: 375px) {
+  .decorated-zone {
+    padding: 10px;
+  }
+
+  .decorated-zone::before {
+    top: 10px;
+    right: 10px;
+  }
+
+  .decorated-zone::after {
+    bottom: 10px;
+    left: 10px;
+  }
+
+  .header__rec {
+    top: 10px;
+    right: 38px;
+  }
+
+  .header__theme-menu {
+    justify-self: end;
+    align-self: center;
+  }
+
+  .header__title {
+    font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  }
+
+  .header__description {
+    max-width: 100%;
+  }
+
+  .main {
+    padding: 40px 10px;
+    gap: 40px;
+  }
+
+  .section {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-template-areas: none;
+  }
+
+  .gallery__image:nth-child(n) {
+    grid-area: auto;
+  }
+
+  .footer__title {
+    font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  }
 }
