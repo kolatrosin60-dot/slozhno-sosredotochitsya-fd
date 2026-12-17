@@ -306,12 +306,25 @@
       'tape street street';
   }
 
-  .gallery__image_type_sunset { grid-area: sunset; }
-  .gallery__image_type_ice-cream { grid-area: ice; }
-  .gallery__image_type_tape { grid-area: tape; }
-  .gallery__image_type_books { grid-area: books; }
-  .gallery__image_type_street { grid-area: street; }
+    .gallery__image_type_sunset {
+    grid-area: sunset;
+  }
 
+  .gallery__image_type_ice-cream {
+    grid-area: ice;
+  }
+
+  .gallery__image_type_tape {
+    grid-area: tape;
+  }
+
+  .gallery__image_type_books {
+    grid-area: books;
+  }
+
+  .gallery__image_type_street {
+    grid-area: street;
+  }
   .footer__title {
     font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
   }
