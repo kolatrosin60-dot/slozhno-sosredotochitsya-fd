@@ -1,50 +1,11 @@
-/* Базовая (темная / Неон) тема по умолчанию */
 :root {
   --main-font: 'IBM Plex mono', monospace;
+  --bg-image: url(../images/cover-image-dark.png);
   --bg-color: #000028;
   --text-color: #f1b2ce;
   --accent-color: #ff0070;
   --title-color: #db00ff;
-  --title-decor: #ff0070;
-  --card-title-color: #000028;
-  --card-title-bg: #ff0070;
-  --rec-color: #ff0070;
-}
-
-/* Светлая тема ("День") */
-.theme_light {
-  --bg-color: #fff1f7;
-  --text-color: #353430;
-  --accent-color: #ff8dcb;
-  --title-color: #ffc2e6;
-  --title-decor: #ff8dcb;
-  --card-title-color: #353430;
-  --card-title-bg: #ff8dcb;
-  --rec-color: #ff8dcb;
-}
-
-/* Принудительная тёмная тема ("Неон") */
-.theme_dark {
-  --bg-color: #000028;
-  --text-color: #f1b2ce;
-  --accent-color: #ff0070;
-  --title-color: #db00ff;
-  --title-decor: #ff0070;
-  --card-title-color: #000028;
-  --card-title-bg: #ff0070;
-  --rec-color: #ff0070;
-}
-
-/* Автоматическое переключение по системной теме (когда нет классов) */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg-color: #fff1f7;
-    --text-color: #353430;
-    --accent-color: #ff8dcb;
-    --title-color: #ffc2e6;
-    --title-decor: #ff8dcb;
-    --card-title-color: #353430;
-    --card-title-bg: #ff8dcb;
-    --rec-color: #ff8dcb;
-  }
+  --title-decor-color: #000028;
+  --decor-color: #ff0070;
+  --hover-color: rgba(255, 0, 112, 0.4);
 }
